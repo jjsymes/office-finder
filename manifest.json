@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Office Finder",
+  "version": "0.2.0",
+  "description": "Find possible workplaces by company and location. Open addresses in Google Maps or check employer sources with AI.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2tRqqY0YIzp03GtbeUTSIIyrAXUK8XhBn98bzAZ3Xer009qw/Ss4kxpaaMMW8qskEp2oVcDiisn+QN0Yq8yYnKTXDQForQG6BxECBjvXaUVcFczOFM/1vM+tGmmAnzjEwDKN+ExaZnaeVGVdSsFFvFPcm2Z2wEsjqA/wmsgrOe/JtSgzH6lu6fN5sK/zonQNaEOWTe0zo50GXP6pIFySfnSunzgv6RZ8aOaprwN4NaJPRTek8MAgLbNdj72VNct3hknNObRdkN7frNfC2xJWDsAFuHo9y1hoVMbWa4TEcx7O1W01vMBaPQnpM7zQCaUFbqvL0Lhq5wG1Pq6IqnVW1wIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Find offices",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://places.googleapis.com/*",
+    "https://routes.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://places.googleapis.com https://routes.googleapis.com https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com;"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}

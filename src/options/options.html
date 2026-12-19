@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office Finder settings</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <style>
+    body { width: auto; }
+    main { max-width: 620px; margin: 32px auto; }
+    h2 { margin: 26px 0 6px; }
+    h3 { margin: 0 0 6px; }
+    p { margin: 8px 0; }
+    .key-rules { margin: 8px 0 10px; padding-left: 18px; }
+    .key-rules li { margin: 4px 0; }
+    code { font: 12.5px ui-monospace, monospace; background: var(--tint); padding: 1px 5px; border-radius: 4px; }
+    form { margin: 14px 0 20px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0 18px; }
+    .provider { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+    .provider:last-of-type { border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+    .provider form, .card form { margin: 12px 0 4px; }
+    .row { justify-content: start; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .save-key { min-height: 40px; background: var(--action); color: white; padding: 9px 20px; }
+    .save-key:hover { filter: brightness(1.08); }
+    .secondary-btn { min-height: 36px; border: 1px solid var(--line); padding: 7px 14px; font-size: 13px; }
+    .secondary-btn:hover { background: var(--tint); }
+    .danger { color: #b42318; }
+    @media (prefers-color-scheme: dark) { .danger { color: #fda29b; } }
+    #status { min-height: 1.4em; }
+    .origin-fields { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: start; }
+    .autocomplete-wrap { position: relative; }
+    .suggestions { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px #00000028; }
+    .suggestions button { display: block; width: 100%; text-align: left; padding: 8px 10px; font-size: 13px; font-weight: 400; border-radius: 6px; }
+    .suggestions button:hover, .suggestions button:focus-visible { background: var(--tint); }
+    .verified-badge { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--teal); }
+    .origins-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+    .origin-item { display: grid; gap: 8px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
+    .origin-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .origin-meta { min-width: 0; }
+    .origin-title { font-size: 13.5px; font-weight: 600; }
+    .origin-address { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+    .origin-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 11px;
+      font-weight: 600; background: var(--bg); color: var(--teal); border: 1px solid var(--line); }
+    .origin-modes { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .mode-fieldset { border: 0; margin: 0; padding: 0; }
+    .mode-fieldset legend { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .mode-checks { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .mode-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; cursor: pointer; }
+    .mode-check input { display: inline; width: auto; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><img src="../icons/icon48.png" width="32" height="32" alt=""><h1>Office Finder settings</h1></header>
+    <p id="status" role="status"></p>
+
+    <h2>Google Places &amp; Routes</h2>
+    <p><a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener noreferrer">Enable Places API (New)</a> on a billed project first (see the <a href="https://developers.google.com/maps/documentation/places/web-service/get-api-key" target="_blank" rel="noopener noreferrer">Places API (New) setup guide</a>), then create a key in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Google Cloud Credentials</a> with these settings:</p>
+    <ul class="key-rules">
+      <li><strong>API restrictions.</strong> Select <strong>Restrict key</strong> and choose <strong>Places API (New)</strong> (<code>places.googleapis.com</code>). If you also want travel time and distance below, enable <a href="https://console.cloud.google.com/apis/library/routes.googleapis.com" target="_blank" rel="noopener noreferrer">Routes API</a> (<code>routes.googleapis.com</code>) and add it to the same key. Each API must be enabled in the project first or it will not appear in the <strong>Select API restrictions</strong> dropdown.</li>
+      <li><strong>Application restrictions.</strong> Leave set to <strong>None</strong>. Chrome extension popup requests use the <code>chrome-extension://</code> scheme, which Google Cloud HTTP referrer restrictions reject.</li>
+      <li><strong>Quotas and billing.</strong> Set daily quotas in <a href="https://console.cloud.google.com/apis/api/places.googleapis.com/quotas" target="_blank" rel="noopener noreferrer">Places Quotas</a> (Text Search and Autocomplete) and <a href="https://console.cloud.google.com/apis/api/routes.googleapis.com/quotas" target="_blank" rel="noopener noreferrer">Routes Quotas</a> to cap spend, and add a monthly budget alert in a dedicated project.</li>
+    </ul>
+    <p>Each Places search sends only the company and location to Google. You can also use a Maps link without a key.</p>
+    <form id="places-form">
+      <label>Google Maps API key<input id="places-key" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-describedby="key-state"></label>
+      <div class="row"><button id="submit" class="save-key" type="submit">Save key</button><button class="quiet" type="button" id="remove-key">Remove key</button><span class="subtle" id="key-state"></span></div>
+    </form>
+
+    <h2>Commute time &amp; distance</h2>
+    <p>Add up to 5 labeled starting locations (such as Home or Paddington) with their own default transport modes to show travel time and distance grouped by origin on each office card using the <strong>Google Routes API</strong> (10,000 free Essentials elements per month). Only your selected transport modes per origin are fetched, results are cached in session RAM, and at most 5 offices are routed per lookup. <strong>Bikeshare</strong> estimates walk + dock overhead (+6 min / +400 m) on top of the fastest Google cycling route.</p>
+    <section class="card" id="commute-section">
+      <form id="commute-form" autocomplete="off">
+        <div class="origin-fields">
+          <label>Label<input id="commute-label" maxlength="40" placeholder="e.g. Home"></label>
+          <div class="autocomplete-wrap">
+            <label>Starting location<input id="commute-origin" maxlength="180" placeholder="Start typing an address, postcode, or station" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="commute-suggestions" aria-describedby="commute-valid commute-state"></label>
+            <ul id="commute-suggestions" class="suggestions" role="listbox" hidden></ul>
+            <span id="commute-valid" class="verified-badge" hidden></span>
+          </div>
+        </div>
+        <fieldset class="mode-fieldset">
+          <legend>Default transport modes for this location</legend>
+          <div id="commute-modes" class="mode-checks"></div>
+        </fieldset>
+        <div class="row">
+          <button id="commute-save" class="save-key" type="submit">Add location</button>
+          <span class="subtle" id="commute-state"></span>
+        </div>
+      </form>
+      <ul id="commute-list" class="origins-list" aria-label="Saved starting locations"></ul>
+    </section>
+
+    <h2>Passphrase vault (optional)</h2>
+    <p>Encrypt your saved API keys on disk with WebCrypto PBKDF2-HMAC-SHA256 (600,000 iterations) and AES-256-GCM. Neither your passphrase nor the encryption key is stored anywhere. When unlocked, keys live only in RAM-only Chrome session storage until Chrome closes, you click <strong>Lock now</strong>, or the auto-lock timer expires.</p>
+    <section class="card" id="vault-section">
+      <p><strong id="vault-state">Loading vault status…</strong></p>
+
+      <div id="vault-setup-panel" hidden>
+        <form id="vault-enable-form">
+          <div class="fields">
+            <label>New passphrase (min. 8 characters)<input id="vault-new-passphrase" type="password" minlength="8" autocomplete="new-password"></label>
+            <label>Confirm passphrase<input id="vault-confirm-passphrase" type="password" minlength="8" autocomplete="new-password"></label>
+          </div>
+          <label>Auto-lock timer<select id="vault-setup-autolock"></select></label>
+          <div class="row">
+            <button id="vault-enable-submit" class="save-key" type="submit">Enable vault</button>
+            <span class="subtle">Encrypts any keys already saved and removes plaintext copies from disk.</span>
+          </div>
+        </form>
+      </div>
+
+      <div id="vault-locked-panel" hidden>
+        <form id="vault-unlock-form">
+          <label>Vault passphrase<input id="vault-unlock-passphrase" type="password" autocomplete="current-password"></label>
+          <div class="row">
+            <button id="vault-unlock-submit" class="save-key" type="submit">Unlock vault</button>
+            <button class="quiet danger" type="button" id="vault-reset-locked">Reset vault (erases keys)</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="vault-unlocked-panel" hidden>
+        <label>Auto-lock timer<select id="vault-active-autolock"></select></label>
+        <p class="subtle" id="vault-write-hint" hidden>Unlocked from another tab. Enter your passphrase below before saving, removing, or decrypting keys.</p>
+        <form id="vault-manage-form">
+          <label>Confirm passphrase (for editing keys or disabling vault)<input id="vault-manage-passphrase" type="password" autocomplete="current-password"></label>
+          <div class="row">
+            <button class="secondary-btn" type="button" id="vault-lock">Lock now</button>
+            <button class="secondary-btn" type="submit" id="vault-verify-submit">Authorize edits</button>
+            <button class="quiet" type="button" id="vault-disable">Disable vault</button>
+            <button class="quiet danger" type="button" id="vault-reset-unlocked">Reset vault</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <h2>Optional AI research</h2>
+    <p>Developer API keys are billed separately from ChatGPT, Claude, and Gemini chat subscriptions. Chrome asks for host permission only for the provider whose key you save. Only selecting <strong>Research with AI</strong> in the popup sends the company, location, and optional clue to your chosen provider.</p>
+
+    <section class="provider">
+      <h3>OpenAI</h3>
+      <p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Create an OpenAI API key</a> and set <a href="https://platform.openai.com/settings/organization/limits" target="_blank" rel="noopener noreferrer">spend limits</a>. Office Finder uses <code>gpt-5.4-mini</code> with web search.</p>
+      <form id="openai-form">
+        <label>OpenAI API key<input id="openai-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-describedby="openai-state"></label>
+        <div class="row"><button id="openai-submit" class="save-key" type="submit">Save key</button><button class="quiet" type="button" id="openai-remove">Remove key</button><span class="subtle" id="openai-state"></span></div>
+      </form>
+    </section>
+
+    <section class="provider">
+      <h3>Anthropic</h3>
+      <p><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Create an Anthropic API key</a> and set <a href="https://platform.claude.com/settings/limits" target="_blank" rel="noopener noreferrer">spend limits</a>. Office Finder uses <code>claude-haiku-5-5</code> with web search. Organisations with HIPAA or legacy Zero Data Retention policies block direct browser calls.</p>
+      <form id="anthropic-form">
+        <label>Anthropic API key<input id="anthropic-key" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" aria-describedby="anthropic-state"></label>
+        <div class="row"><button id="anthropic-submit" class="save-key" type="submit">Save key</button><button class="quiet" type="button" id="anthropic-remove">Remove key</button><span class="subtle" id="anthropic-state"></span></div>
+      </form>
+    </section>
+
+    <section class="provider">
+      <h3>Google Gemini</h3>
+      <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Create a Gemini API key in Google AI Studio</a>. Office Finder uses <code>gemini-3.1-flash-lite</code> with Google Search.</p>
+      <form id="gemini-form">
+        <label>Google Gemini API key<input id="gemini-key" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" aria-describedby="gemini-state"></label>
+        <div class="row"><button id="gemini-submit" class="save-key" type="submit">Save key</button><button class="quiet" type="button" id="gemini-remove">Remove key</button><span class="subtle" id="gemini-state"></span></div>
+      </form>
+    </section>
+
+    <p class="subtle">Form entries, remembered listing results, commute cache, unlocked vault keys, and completed AI checks stay in RAM-only Chrome session storage.</p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

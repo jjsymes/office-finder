@@ -1,0 +1,33 @@
+{
+  "places": [
+    {
+      "displayName": { "text": "Acme Corp Headquarters", "languageCode": "en" },
+      "formattedAddress": "1 Market St, San Francisco, CA 94107, USA",
+      "addressComponents": [
+        { "longText": "1", "shortText": "1", "types": ["street_number"] },
+        { "longText": "Market Street", "shortText": "Market St", "types": ["route"] },
+        { "longText": "San Francisco", "shortText": "SF", "types": ["locality", "political"] },
+        { "longText": "California", "shortText": "CA", "types": ["administrative_area_level_1", "political"] },
+        { "longText": "United States", "shortText": "US", "types": ["country", "political"] },
+        { "longText": "94107", "shortText": "94107", "types": ["postal_code"] }
+      ]
+    },
+    {
+      "displayName": { "text": "Acme Corp London Office", "languageCode": "en" },
+      "formattedAddress": "10 Finsbury Square, London EC2A 1AF, UK",
+      "addressComponents": [
+        { "longText": "London", "shortText": "London", "types": ["postal_town"] },
+        { "longText": "England", "shortText": "England", "types": ["administrative_area_level_1", "political"] },
+        { "longText": "United Kingdom", "shortText": "GB", "types": ["country", "political"] }
+      ]
+    },
+    {
+      "displayName": { "text": "Headquarters Bar & Grill", "languageCode": "en" },
+      "formattedAddress": "5 Elm St, Springfield, IL 62701, USA",
+      "addressComponents": [
+        { "longText": "Springfield", "shortText": "Springfield", "types": ["locality", "political"] },
+        { "longText": "United States", "shortText": "US", "types": ["country", "political"] }
+      ]
+    }
+  ]
+}

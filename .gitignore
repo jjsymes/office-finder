@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs and caches
+dist/
+build/
+.build/
+coverage/
+.eslintcache
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local environment and key material
+.env
+.env.*
+*.pem
+*.key
+*.crx
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

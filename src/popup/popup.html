@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office Finder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="../icons/icon48.png" width="30" height="30" alt="">
+    <h1>Office Finder</h1>
+    <button class="quiet" id="lock" type="button" hidden>Lock</button>
+    <button class="quiet" id="clear" type="button">Clear</button>
+    <button class="quiet" id="settings" type="button">Settings</button>
+  </header>
+  <form id="vault-bar" class="vault-bar" autocomplete="off" hidden>
+    <label for="vault-passphrase">API key vault locked</label>
+    <div class="vault-row">
+      <input id="vault-passphrase" type="password" placeholder="Enter vault passphrase" autocomplete="current-password">
+      <button id="vault-unlock" type="submit">Unlock</button>
+    </div>
+    <p class="subtle" id="vault-error" role="status" hidden></p>
+  </form>
+  <form id="search" autocomplete="off">
+    <div class="fields">
+      <label>Company<input id="company" maxlength="120" placeholder="e.g. Microsoft" required autofocus></label>
+      <label>Job location<input id="location" maxlength="160" placeholder="e.g. London, UK" required></label>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div class="switch" role="group" aria-label="Lookup method">
+      <button id="places" type="button" aria-pressed="true">Google Places</button>
+      <button id="ai" type="button" aria-pressed="false">AI research</button>
+    </div>
+    <section id="ai-inputs" hidden>
+      <label>AI provider<select id="provider"></select></label>
+      <label>Job clue <span class="subtle">Optional</span>
+        <textarea rows="2" id="clue" maxlength="500" placeholder="e.g. Engineering team near King's Cross"></textarea>
+      </label>
+      <p class="subtle">This check can incur API charges. It sends only the company, location, and clue to your provider.</p>
+    </section>
+    <button id="submit" type="submit" disabled>Find offices</button>
+  </form>
+  <section id="output" aria-live="polite" aria-atomic="false"></section>
+  <footer>
+    <span class="subtle" id="privacy">Reads the active tab only when opened.</span>
+    <a id="fallback" target="_blank" rel="noopener noreferrer" hidden>Search Google Maps ↗</a>
+  </footer>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
